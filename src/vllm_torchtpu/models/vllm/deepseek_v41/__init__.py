@@ -11,8 +11,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""DeepSeek-V4.1 paged cache rows, CED replay planning, and MoE blocks."""
+"""DeepSeek-V4.1 model assembly, DSpark drafter, attention, Engram, and paged cache."""
 
+from vllm_torchtpu.models.vllm.deepseek_v41.attention import (
+    DeepseekV41Attention,
+    SWACache,
+)
 from vllm_torchtpu.models.vllm.deepseek_v41.cache import (
     ROPE_COMPANION_DIVISOR,
     ROPE_WORDS,
@@ -32,6 +36,34 @@ from vllm_torchtpu.models.vllm.deepseek_v41.ced import (
     scatter_decoder_outputs,
     sync_decoder_replay_plan,
 )
+from vllm_torchtpu.models.vllm.deepseek_v41.compressor import (
+    AttentionBackend,
+    CompressorStateCache,
+    DeepseekCompressor,
+    save_compress_norm,
+)
+from vllm_torchtpu.models.vllm.deepseek_v41.dspark import (
+    DSparkDeepseekV41ForCausalLM,
+    DSparkDeepseekV41Model,
+)
+from vllm_torchtpu.models.vllm.deepseek_v41.engram import (
+    Engram,
+    NgramHashState,
+    ParallelEngramEmbedding,
+    TpuDPSharedEngramStorage,
+    dequant_fp8_rows,
+)
+from vllm_torchtpu.models.vllm.deepseek_v41.indexer import (
+    DeepseekV41Indexer,
+    IndexerCache,
+    TpuSparseAttnIndexer,
+    publish_candidate_blocks,
+)
+from vllm_torchtpu.models.vllm.deepseek_v41.model import (
+    DeepseekV41DecoderLayer,
+    DeepseekV41ForCausalLM,
+    DeepseekV41Model,
+)
 from vllm_torchtpu.models.vllm.deepseek_v41.moe import DeepseekV41MoE
 
 __all__ = [
@@ -40,14 +72,34 @@ __all__ = [
     "ROW_BYTES",
     "ROW_WORDS",
     "WORD_BYTES",
+    "AttentionBackend",
+    "CompressorStateCache",
+    "DSparkDeepseekV41ForCausalLM",
+    "DSparkDeepseekV41Model",
     "DecoderReplayPlan",
+    "DeepseekCompressor",
+    "DeepseekV41Attention",
+    "DeepseekV41DecoderLayer",
+    "DeepseekV41ForCausalLM",
+    "DeepseekV41Indexer",
     "DeepseekV41MoE",
+    "DeepseekV41Model",
     "DsV41CacheMixin",
+    "Engram",
+    "IndexerCache",
+    "NgramHashState",
     "PagedCacheRows",
+    "ParallelEngramEmbedding",
     "RawCachePool",
+    "SWACache",
+    "TpuDPSharedEngramStorage",
+    "TpuSparseAttnIndexer",
     "build_decoder_inverse_rows",
+    "dequant_fp8_rows",
     "plan_decoder_replay",
     "prefix_replay_enabled",
+    "publish_candidate_blocks",
+    "save_compress_norm",
     "scatter_decoder_outputs",
     "sync_decoder_replay_plan",
     "write_cache",
